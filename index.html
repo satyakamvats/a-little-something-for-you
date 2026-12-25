@@ -97,7 +97,11 @@
     const from = params.get('from');
     const customMessage = params.get('message');
     document.querySelector('h1').textContent = `For ${to} ♡`;
-    document.querySelector('#message').textContent = customMessage || messages[Math.floor(Math.random() * messages.length)];
+    let messageIndex = Math.floor(Math.random() * messages.length);
+    const lastMessageIndex = Number(localStorage.getItem('kismish-message-index'));
+    if (!customMessage && messageIndex === lastMessageIndex) messageIndex = (messageIndex + 1) % messages.length;
+    localStorage.setItem('kismish-message-index', messageIndex);
+    document.querySelector('#message').textContent = customMessage || messages[messageIndex];
     if (from) document.querySelector('.signature').textContent = `— ${from} ♡`;
     function burst(count=18) {
       for (let i=0;i<count;i++) {
