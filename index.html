@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#fff5f7" />
-  <title>A little something for you ♡</title>
+  <title>A little something for Kismish ♡</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
@@ -51,7 +51,7 @@
 <body>
   <div class="grain"></div>
   <main class="scene" id="scene">
-    <header class="intro"><p class="eyebrow">a tiny note from my heart</p><h1>For you, always ♡</h1><p>There is something waiting inside.</p></header>
+    <header class="intro"><p class="eyebrow">a tiny note for kismish</p><h1>For Kismish ♡</h1><p>There is something waiting inside.</p></header>
     <section class="letter-wrap" aria-label="Interactive love note">
       <div class="glow"></div>
       <div class="sparkles" id="sparkles"></div>
@@ -59,8 +59,8 @@
       <article class="letter">
         <div class="tiny">opened with love</div>
         <h2>I miss you.</h2>
-        <p class="message" id="message">No matter how far away you are, a little piece of my heart is always right there with you.</p>
-        <p class="signature">— always yours ♡</p>
+        <p class="message" id="message">Somehow, the day feels a little less complete when you are not around.</p>
+        <p class="signature">— from someone who thinks about you a lot ♡</p>
         <button class="heart-button" id="heart" aria-label="Send a heart">♥</button>
         <p class="hint">tap the heart for a little surprise</p>
       </article>
@@ -71,12 +71,34 @@
   <script>
     const scene = document.querySelector('#scene'), seal = document.querySelector('#seal'), heart = document.querySelector('#heart'), toast = document.querySelector('#toast'), sparkles = document.querySelector('#sparkles');
     const params = new URLSearchParams(location.search);
-    const to = params.get('to');
+    const messages = [
+      'Somehow, the day feels a little less complete when you are not around.',
+      'I miss your laugh, your little stories, and the way you make ordinary moments feel special.',
+      'Just a tiny reminder that someone is thinking about you more than they probably should.',
+      'The distance is being very dramatic today. I miss you, Kismish.',
+      'I wish you were here so I could tell you this instead of making a cute website about it.',
+      'You have become one of my favourite parts of the day, so I notice when you are missing.',
+      'I miss the easy conversations, the random jokes, and simply having you around.',
+      'If missing someone counted as a hobby, I would be impressively committed to this one.',
+      'Kismish, you are quietly unforgettable. That is all. That is the message.',
+      'Today needed a little bit of your energy in it. I hope this note finds you smiling.',
+      'I miss you in the small moments — the ones where I instinctively want to tell you something.',
+      'You make my world feel warmer, and it is noticeably cooler when you are away.',
+      'This is me casually admitting that I have been thinking about you again.',
+      'I miss the feeling of talking to you like no time has passed at all.',
+      'Kismish, you are a lovely little plot twist in my everyday life. I miss you.',
+      'There is no big reason. I just miss you. Sometimes that is the whole reason.',
+      'I hope your day is kind to you. Mine would be better if you were in it.',
+      'A small heart-shaped notification: you are missed over here.',
+      'I miss having you nearby enough to turn a boring moment into a good one.',
+      'No pressure, no grand speech — just me saying I miss you, genuinely and a little bit extra.'
+    ];
+    const to = params.get('to') || 'Kismish';
     const from = params.get('from');
-    const message = params.get('message');
-    if (to) document.querySelector('h1').textContent = `For ${to}, always ♡`;
+    const customMessage = params.get('message');
+    document.querySelector('h1').textContent = `For ${to} ♡`;
+    document.querySelector('#message').textContent = customMessage || messages[Math.floor(Math.random() * messages.length)];
     if (from) document.querySelector('.signature').textContent = `— ${from} ♡`;
-    if (message) document.querySelector('#message').textContent = message;
     function burst(count=18) {
       for (let i=0;i<count;i++) {
         const s=document.createElement('span'); s.textContent=['♡','♥','✦','·'][Math.floor(Math.random()*4)];
